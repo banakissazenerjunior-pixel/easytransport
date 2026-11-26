@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <title>Easytransport</title>
+    <meta name="description" content="Réservation de trajets de transport de passagers au Gabon" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#146356" />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-512.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Easytransport" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.3.1",
+        "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+        "react-dom/client": "https://esm.sh/react-dom@18.3.1/client?deps=react@18.3.1",
+        "lucide-react": "https://esm.sh/lucide-react@0.383.0?deps=react@18.3.1"
+      }
+    }
+    </script>
+    <style>html,body{margin:0;background:#FAF8F4;font-family:system-ui,-apple-system,sans-serif}</style>
+  </head>
+  <body>
+    <div id="root"><p style="padding:40px;color:#5B685F">Chargement d'Easytransport…</p></div>
+    <script type="module">
+      import React from "react";
+      import { createRoot } from "react-dom/client";
+      import App from "./App.js";
+      createRoot(document.getElementById("root")).render(React.createElement(App));
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/service-worker.js").catch(() => {});
+      }
+    </script>
+  </body>
+</html>
