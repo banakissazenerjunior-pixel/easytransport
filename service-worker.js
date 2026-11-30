@@ -1,5 +1,5 @@
 // Réseau d'abord (toujours la dernière version), cache en secours hors-ligne.
-const CACHE = "easytransport-v2";
+const CACHE = "easytransport-v3-colis";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
