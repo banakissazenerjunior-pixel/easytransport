@@ -1,32 +1,23 @@
-# EasyTransport — audit et déploiement Cloudflare Pages
+# EasyTransport — déploiement Cloudflare Pages
 
 ## Contenu
-- `index.html` : point d'entrée de la PWA.
-- `App.js` : application React et appels Supabase REST/RPC.
+- `index.html` : point d’entrée de la PWA.
+- `App.js` : application et appels REST/RPC vers Supabase uniquement.
 - `service-worker.js` : cache réseau/hors-ligne.
-- `manifest.json` et `icons/` : installation PWA.
-- `_headers` : en-têtes de sécurité HTTP pour Cloudflare Pages.
+- `manifest.json` : configuration PWA.
+- `_headers` : en-têtes HTTP.
 
-## Déploiement Cloudflare Pages (site statique)
-1. Décompresser l'archive révisée.
-2. Dans Cloudflare Dashboard, ouvrir **Workers & Pages → Create → Pages → Upload assets** (ou connecter un dépôt Git).
-3. Pour un déploiement direct, téléverser le contenu du dossier à la racine, pas le dossier parent.
-4. Aucun build command n'est nécessaire pour cette version statique. Le répertoire de sortie est la racine (`/`).
-5. Tester le site sur l'URL `*.pages.dev`, puis associer le domaine personnalisé.
-6. Vérifier la PWA : HTTPS, manifest, icônes et service worker.
+## Base de données utilisée
+Le frontend est configuré pour utiliser exclusivement le projet Supabase `oqgcmqfscygatifwexni` (`https://oqgcmqfscygatifwexni.supabase.co`). Aucune connexion Neon n’est utilisée par cette version. La clé intégrée est une clé publique anon ; ne jamais la remplacer par une clé `service_role` ou une clé secrète.
 
-## Configuration Supabase indispensable
-L'application utilise un projet Supabase configuré dans `App.js`. La clé `anon` est une clé publique destinée au navigateur : elle ne doit jamais être remplacée par une clé `service_role`.
+## Déploiement Cloudflare Pages
+1. Décompresser l’archive révisée.
+2. Dans Cloudflare Dashboard, ouvrir **Workers & Pages → Create → Pages → Upload assets** (ou connecter le dépôt Git).
+3. Téléverser le contenu du dossier à la racine, pas le dossier parent.
+4. Aucun build command n’est nécessaire pour cette version statique. Le répertoire de sortie est `/`.
+5. Tester l’application après déploiement.
 
-Avant la mise en production, vérifier dans Supabase :
-- RLS activé sur toutes les tables exposées par l'API REST ;
-- politiques minimales pour `routes`, `trips`, `reservations` et `lifetime_stats` ;
-- fonctions RPC `signup_admin`, `login_admin`, `admin_account_exists` et toutes les fonctions `admin_*` ;
-- création du premier administrateur atomique (contrainte unique/transaction) et refus systématique des créations suivantes ;
-- fonctions sensibles en `SECURITY DEFINER` avec `search_path` fixe, droits d'exécution révoqués à `PUBLIC` lorsque nécessaire ;
-- vérification d'identité/autorisation côté SQL pour chaque opération administrative ;
-- mots de passe hachés avec une fonction cryptographique adaptée, jamais stockés en clair ;
-- limitation de tentatives de connexion et journalisation des opérations sensibles.
+## Pré-requis backend avant utilisation
+Le projet Supabase doit encore recevoir le schéma SQL compatible avec l’application, les fonctions RPC nécessaires et les politiques RLS correspondantes. Le frontend ne crée pas ces éléments. Les tables principales attendues sont `transporteurs`, `routes`, `trips`, `reservations`, `admin_accounts` et `lifetime_stats`.
 
-## Limite de cet audit
-L'archive ne contient pas les migrations SQL, les définitions des fonctions RPC ni les politiques RLS. Leur sécurité et leur compatibilité ne peuvent donc pas être certifiées à partir du frontend seul. Il faut exporter ces éléments depuis Supabase pour terminer l'audit backend.
+Ne pas considérer l’application comme prête pour la production tant que les tables, fonctions RPC, politiques RLS et tests de réservation/connexion/validation n’ont pas été réalisés. Neon n’est pas modifié et peut être conservé comme sauvegarde historique pendant la migration.
