@@ -1,0 +1,2 @@
+Version reliée à Supabase (projet easytransport), mise de côté pour plus tard.
+Pour l'activer : ajouter dans index.html, avant app.js, le script supabase-js (jsdelivr) et config.js, puis remplacer app.js par celui de ce dossier.
