@@ -16,3 +16,9 @@ Glissez le contenu du zip sur Cloudflare Pages (ou Netlify, Vercel). `config.js`
 - Transporteur : inscription, abonnement mensuel, lignes, voyages (point d'embarquement, tarif fret), validation des billets et colis par code ou QR, vente au guichet avec reçu, historique et export CSV.
 - Administration : lien en bas de page, réservé aux comptes de la table `admin_users`. Transporteurs, abonnements (enregistrement manuel des paiements), utilisateurs, commissions, réglages, ajout d'administrateurs.
 - Notifications : sonnerie, vibration et bannière dans l'application ouverte. L'envoi par WhatsApp ou SMS sera activé avec un prestataire de messages.
+
+## Validation manuelle des transporteurs
+- À chaque nouvelle inscription, le statut est `en_attente` par défaut. Le transporteur ne peut pas se donner lui-même le statut `actif`.
+- Le Super Admin voit les demandes dans « Demandes en attente » et peut les approuver ou les refuser. Les décisions sont consignées dans `admin_audit`.
+- Seuls les transporteurs au statut `actif` peuvent accéder aux lignes et aux voyages via les règles RLS.
+- Pour remplacer également la confirmation d'e-mail par cette validation administrative, désactivez « Confirm email » dans Authentication → Sign In / Providers → Email du projet Supabase. Cette option Auth est distincte du schéma SQL et n'a pas été modifiée par la migration.
