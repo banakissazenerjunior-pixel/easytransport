@@ -188,6 +188,11 @@ const human=e=>/Invalid login/i.test(e.message)?"E-mail ou mot de passe incorrec
 const NAV={reset:"pro",list:"home",book:"home",pay:"home",ticket:"mine",dash:"pro",admin:"home",histo:"pro",recu:"pro",aboform:"home",clist:"colis",cform:"colis",cpay:"colis",pview:"colis"};
 function render(){document.body.classList.toggle("adminmode",!!S.adm&&(S.v==="admin"||S.v==="aboform"));$("#hero").innerHTML=S.v==="home"?HERO:"";$("#app").innerHTML=sb?V[S.v]():empty("Impossible de joindre le serveur. Vérifiez votre connexion internet.");const n=NAV[S.v]||S.v;$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===n));const m=$("nav [data-v=mine]");if(m)m.classList.toggle("dot",S.al.some(a=>a.disponible))}
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b||!A[b.dataset.a]||!sb)return;const bt=b.tagName==="BUTTON";try{if(bt)b.disabled=true;await A[b.dataset.a](b)}catch(err){msg(human(err))}finally{if(bt)b.disabled=false}});
+// Accès discret à l’administration : trois clics sur le logo.
+let adminLogoClicks=0,adminLogoTimer=null;
+function openHiddenAdmin(){adminLogoClicks=0;clearTimeout(adminLogoTimer);if(S.adm){A.admgo();return}go("admin")}
+$("#brandLogo")?.addEventListener("click",()=>{adminLogoClicks++;clearTimeout(adminLogoTimer);if(adminLogoClicks>=3){openHiddenAdmin();return}adminLogoTimer=setTimeout(()=>{adminLogoClicks=0},1800)});
+$("#brandLogo")?.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();adminLogoClicks++;clearTimeout(adminLogoTimer);if(adminLogoClicks>=3){openHiddenAdmin();return}adminLogoTimer=setTimeout(()=>{adminLogoClicks=0},1800)}});
 document.addEventListener("input",e=>{if(e.target.id==="hq"){const q=e.target.value.toLowerCase();$$(".hrow").forEach(r=>r.hidden=!r.dataset.s.includes(q))}});
 document.addEventListener("click",unlockAudio);document.addEventListener("touchend",unlockAudio);
 $("#notif").addEventListener("click",()=>{$("#notif").className=""});
