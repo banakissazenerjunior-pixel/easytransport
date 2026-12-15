@@ -68,3 +68,5 @@ nav button{position:relative}nav button.dot:after{content:"";position:absolute;t
 .trip .pill{display:inline-block;font-size:11px}.pill.n{background:var(--a);color:#fff}
 .adminmode nav,.adminmode footer{display:none}.adminmode{padding-bottom:24px}
 .adminmode header .brand:after{content:"Espace administrateur";margin-left:auto;padding:4px 10px;border:1px solid var(--a);border-radius:99px;color:var(--a);font:700 10px var(--f);letter-spacing:.06em;text-transform:uppercase}
+.brand{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#notif{pointer-events:none}#notif.on{pointer-events:auto}
